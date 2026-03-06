@@ -9,11 +9,17 @@ class ProductsControllerTest < ActionDispatch::IntegrationTest
   test "should get index" do
     get products_url
     assert_response :success
+    assert_select "h1", "Products"
+    assert_select "#products a", "New product"
   end
 
   test "should get new" do
     get new_product_url
     assert_response :success
+    assert_select "form" do
+      assert_select "input", 4
+      assert_select "textarea", 1
+    end
   end
 
   test "should create product" do
@@ -45,5 +51,11 @@ class ProductsControllerTest < ActionDispatch::IntegrationTest
     end
 
     assert_redirected_to products_url
+  end
+
+  test "should have three products with formatted prices" do
+    get products_url
+    assert_select "#products tbody tr", 3
+    assert_select "p", /\$[,\d]+\.\d\d/
   end
 end
