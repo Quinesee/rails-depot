@@ -9,6 +9,15 @@ class CartsController < ApplicationController
 
   # GET /carts/1 or /carts/1.json
   def show
+    respond_to do |format|
+      if @cart.id == session[:cart_id]
+        format.html { render :show }
+        format.json { render :show, status: :created, location: @cart }
+      else
+        format.html { redirect_to store_index_url, notice: "Cart not found." }
+        format.json { render json: @cart.errors, status: :unprocessable_entity }
+      end
+    end
   end
 
   # GET /carts/new
