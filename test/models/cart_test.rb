@@ -7,15 +7,15 @@ class CartTest < ActiveSupport::TestCase
     cart = carts(:empty)
     cart.add_product(products(:pragprog)).save!
 
-    assert cart.line_items.length == 1
+    assert_equal 1, cart.line_items.length
   end
 
   test "adding two of the same product to cart" do
     cart = carts(:empty)
     2.times { cart.add_product(products(:pragprog)).save! }
 
-    assert cart.line_items.length == 1
-    assert cart.line_items.first.quantity == 2
+    assert_equal 1, cart.line_items.length
+    assert_equal 2, cart.line_items.first.quantity
   end
 
   test "adding two different products to cart" do
@@ -23,9 +23,9 @@ class CartTest < ActiveSupport::TestCase
     cart.add_product(products(:pragprog)).save
     cart.add_product(products(:one)).save
 
-    assert cart.line_items.length == 2
+    assert_equal 2, cart.line_items.length
     cart.line_items.each do |line_item|
-      assert line_item.quantity == 1
+      assert_equal 1, line_item.quantity
     end
   end
 end
