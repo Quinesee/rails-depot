@@ -28,11 +28,11 @@ class LineItemsController < ApplicationController
 
     respond_to do |format|
       if @line_item.save
-        format.html { redirect_to @line_item.cart }
+        format.html { redirect_to @line_item.cart, notice: "#{product.title} added to the cart" }
         format.json { render :show, status: :created, location: @line_item }
         session[:counter] = 0
       else
-        format.html { render :new, status: :unprocessable_entity }
+        format.html { render :new, status: :unprocessable_entity, notice: "There was an error adding #{product.title} to cart" }
         format.json { render json: @line_item.errors, status: :unprocessable_entity }
       end
     end
