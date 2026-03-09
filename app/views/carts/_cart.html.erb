@@ -12,6 +12,9 @@
         <td class="text-right font-bold">
           <%= number_to_currency(line_item.total_price) %>
         </td>
+        <td>
+          <%= button_to 'X', line_item, method: :delete, form_class: "sm:inline-block mt-2 sm:mt-0 sm:ml-2", class: "w-full rounded-md px-2 py-1 text-white bg-red-600 hover:bg-red-500 font-medium cursor-pointer", data: { turbo_confirm: "Are you sure?" } %>
+        </td>
       </tr>
     <% end %>
     <tfoot>

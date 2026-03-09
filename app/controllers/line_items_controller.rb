@@ -53,10 +53,11 @@ class LineItemsController < ApplicationController
 
   # DELETE /line_items/1 or /line_items/1.json
   def destroy
+    product_name = @line_item.product.title
     @line_item.destroy!
 
     respond_to do |format|
-      format.html { redirect_to line_items_path, notice: "Line item was successfully destroyed.", status: :see_other }
+      format.html { redirect_to store_index_path, notice: "#{product_name} was removed from cart", status: :see_other }
       format.json { head :no_content }
     end
   end
