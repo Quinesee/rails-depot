@@ -27,6 +27,8 @@ class ProductsController < ApplicationController
       if @product.save
         format.html { redirect_to @product, notice: "Product was successfully created." }
         format.json { render :show, status: :created, location: @product }
+        @product.broadcast_replace_later_to "store/products",
+          partial: "store/product"
       else
         format.html { render :new, status: :unprocessable_entity, notice: "There was an error creating the product." }
         format.json { render json: @product.errors, status: :unprocessable_entity }
