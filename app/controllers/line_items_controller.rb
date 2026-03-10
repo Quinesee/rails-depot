@@ -28,6 +28,7 @@ class LineItemsController < ApplicationController
 
     respond_to do |format|
       if @line_item.save
+        format.turbo_stream
         format.html { redirect_to store_index_url, notice: "#{product.title} added to the cart" }
         format.json { render :show, status: :created, location: @line_item }
         session[:counter] = 0
