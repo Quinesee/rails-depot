@@ -46,7 +46,7 @@ Working through this project has given me practical experience with:
 git clone https://github.com/Quinesee/rails-depot
 cd rails-depot
 bundle install
-rails db:migrate db:seed
+bin/rails db:migrate db:seed
 bin/dev
 ```
 
@@ -55,7 +55,7 @@ Then open [http://localhost:3000](http://localhost:3000).
 ## Running Tests
 
 ```bash
-rails test
+bin/rails test
 ```
 
 ## What's Next
