@@ -27,8 +27,6 @@ class ProductsController < ApplicationController
       if @product.save
         format.html { redirect_to @product, notice: "Product was successfully created." }
         format.json { render :show, status: :created, location: @product }
-        @product.broadcast_replace_later_to "store/products",
-          partial: "store/product"
       else
         format.html { render :new, status: :unprocessable_entity, notice: "There was an error creating the product." }
         format.json { render json: @product.errors, status: :unprocessable_entity }
@@ -42,6 +40,9 @@ class ProductsController < ApplicationController
       if @product.update(product_params)
         format.html { redirect_to @product, notice: "Product was successfully updated.", status: :see_other }
         format.json { render :show, status: :ok, location: @product }
+        @product.broadcast_replace_later_to "store/products",
+          partial: "store/product",
+          locals: { recently_updated: true }
       else
         format.html { render :edit, status: :unprocessable_entity }
         format.json { render json: @product.errors, status: :unprocessable_entity }

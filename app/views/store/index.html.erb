@@ -7,7 +7,7 @@
     <p class="mb-4">You have visited this page <%= pluralize(@counter, "time") %></p>
   <% end %>
 
-  <%= turbo_stream_from "products" %>
+  <%= turbo_stream_from "store/products" %>
 
   <ul>
     <% cache @products do %>
