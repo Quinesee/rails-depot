@@ -1,7 +1,7 @@
 class LineItemsController < ApplicationController
   include CurrentCart
-  before_action :set_cart, only: %i[ create ]
-  before_action :set_line_item, only: %i[ show edit update destroy ]
+  before_action :set_cart, only: %i[ create decrease_quantity ]
+  before_action :set_line_item, only: %i[ show edit update destroy decrease_quantity ]
 
   # GET /line_items or /line_items.json
   def index
@@ -60,6 +60,26 @@ class LineItemsController < ApplicationController
     respond_to do |format|
       format.html { redirect_to store_index_path, notice: "#{product_name} was removed from cart", status: :see_other }
       format.json { head :no_content }
+    end
+  end
+
+  def decrease_quantity
+    product_name = @line_item.product.title
+
+    @line_item.quantity -= 1
+    respond_to do |format|
+      if @line_item.quantity > 0 && @line_item.save
+        format.turbo_stream
+        format.html { redirect_to store_index_path, status: :see_other }
+        format.json { render :show, status: :ok, location: store_index_path }
+      elsif @line_item.quantity <= 0 && @line_item.destroy
+        format.turbo_stream
+        format.html { redirect_to store_index_path, notice: "#{product_name} was removed from cart", status: :see_other }
+        format.json { head :no_content }
+      else
+        format.html { redirect_to store_index_path, notice: "There was an error changing quantity", status: :unprocessable_entity }
+        format.json { render json: @line_item.errors, status: :unprocessable_entity }
+      end
     end
   end
 
